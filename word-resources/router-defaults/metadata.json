@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "category": "router-defaults",
+  "title": "路由器默认管理凭据风险检查数据",
+  "description": "用于识别路由器管理界面默认或弱管理口令的参考资料和合成检查项；不包含 Wi-Fi 接入密码，不将猜测值标为厂商默认值。",
+  "credential_scope": [
+    "router_admin_password"
+  ],
+  "accepted_data_types": [
+    "reference",
+    "synthetic",
+    "statistical"
+  ],
+  "resource_ids": [],
+  "references": []
+}

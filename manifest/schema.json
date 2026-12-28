@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/mylogo1024/DictForge/main/manifest/schema.json",
+  "title": "DictForge Word Resource Manifest",
+  "description": "Versioned, build-free resource index consumed by Android clients.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "repository", "updated_at", "resources"],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "repository": {
+      "const": "mylogo1024/DictForge"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resource"
+      }
+    }
+  },
+  "$defs": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "common-passwords",
+        "numeric-patterns",
+        "router-defaults",
+        "wifi-lab",
+        "wpa-config",
+        "leaked-statistics",
+        "custom"
+      ]
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "resource_key",
+        "name",
+        "category",
+        "version",
+        "description",
+        "file",
+        "size",
+        "format",
+        "encoding",
+        "source",
+        "license",
+        "updated_at",
+        "status",
+        "credential_type",
+        "data_type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "resource_key": {
+          "description": "Stable logical resource family used by clients to detect newer versions.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "minLength": 3,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "file": {
+          "type": "string",
+          "anyOf": [
+            {
+              "pattern": "^word-resources/(?:common-passwords|numeric-patterns|router-defaults|wifi-lab|wpa-config|leaked-statistics|custom)/(?:[A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*$"
+            },
+            {
+              "pattern": "^https://github\\.com/mylogo1024/DictForge/releases/download/[0-9A-Za-z._-]+/[0-9A-Za-z][0-9A-Za-z._-]*$"
+            }
+          ]
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "format": {
+          "type": "string",
+          "enum": ["txt", "csv", "jsonl", "json", "conf", "gz", "zip"]
+        },
+        "encoding": {
+          "type": "string",
+          "enum": ["utf-8", "binary"]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 1000
+        },
+        "license": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "not": {"enum": ["unknown", "UNKNOWN", "NOASSERTION", "TBD", "TODO", "N/A"]}
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "status": {
+          "description": "active is offered to clients; disabled is temporarily hidden; deprecated is retained for compatibility but not offered for new installs.",
+          "type": "string",
+          "enum": ["active", "disabled", "deprecated"]
+        },
+        "credential_type": {
+          "type": "string",
+          "enum": ["wifi_password", "router_admin_password", "generic_password", "mixed", "not_applicable"]
+        },
+        "data_type": {
+          "type": "string",
+          "enum": ["actual", "synthetic", "statistical", "configuration", "reference"]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"format": {"enum": ["gz", "zip"]}}
+          },
+          "then": {
+            "properties": {"encoding": {"const": "binary"}}
+          },
+          "else": {
+            "properties": {"encoding": {"const": "utf-8"}}
+          }
+        }
+      ]
+    },
+    "categoryMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "category",
+        "title",
+        "description",
+        "credential_scope",
+        "accepted_data_types",
+        "resource_ids",
+        "references"
+      ],
+      "properties": {
+        "schema_version": {"const": 1},
+        "category": {"$ref": "#/$defs/category"},
+        "title": {"type": "string", "minLength": 1, "maxLength": 80},
+        "description": {"type": "string", "minLength": 10, "maxLength": 1000},
+        "credential_scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["wifi_password", "router_admin_password", "generic_password", "mixed", "not_applicable"]
+          }
+        },
+        "accepted_data_types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["actual", "synthetic", "statistical", "configuration", "reference"]
+          }
+        },
+        "resource_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"}
+        },
+        "references": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/reference"}
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "url", "review_status", "note"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1, "maxLength": 120},
+        "url": {"type": "string", "format": "uri"},
+        "review_status": {
+          "type": "string",
+          "enum": ["reference_only", "license_verified", "not_verified"]
+        },
+        "note": {"type": "string", "minLength": 1, "maxLength": 1000}
+      }
+    }
+  }
+}

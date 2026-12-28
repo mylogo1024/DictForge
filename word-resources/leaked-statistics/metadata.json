@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "category": "leaked-statistics",
+  "title": "泄露密码统计与风险特征",
+  "description": "只收录可复核来源的聚合统计、分布和风险特征，不收录可还原用户的明文泄露凭据。统计结论必须记录数据集、时间范围和计算方法。",
+  "credential_scope": [
+    "generic_password",
+    "wifi_password"
+  ],
+  "accepted_data_types": [
+    "statistical"
+  ],
+  "resource_ids": [],
+  "references": [
+    {
+      "title": "zacheller/rockyou README",
+      "url": "https://github.com/zacheller/rockyou/blob/master/README.md",
+      "review_status": "not_verified",
+      "note": "仅供了解社区词库背景，未导入。README 将该列表描述为 2009 年 RockYou 事件中的明文口令；仓库 master 根目录未找到 LICENSE，不能确认再分发授权。"
+    }
+  ]
+}

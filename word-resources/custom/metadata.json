@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "category": "custom",
+  "title": "用户自定义资源",
+  "description": "供使用者登记自行创建或获得明确授权的数据。贡献者必须为每个条目如实填写来源、许可证、数据类型和凭据适用范围。",
+  "credential_scope": [
+    "wifi_password",
+    "router_admin_password",
+    "generic_password",
+    "mixed",
+    "not_applicable"
+  ],
+  "accepted_data_types": [
+    "actual",
+    "synthetic",
+    "statistical",
+    "configuration",
+    "reference"
+  ],
+  "resource_ids": [],
+  "references": []
+}

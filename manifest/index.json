@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "repository": "mylogo1024/DictForge",
+  "updated_at": "2026-12-28",
+  "resources": [
+    {
+      "id": "numeric-0000-9999-v1",
+      "resource_key": "numeric-0000-9999",
+      "name": "四位数字测试样本（0000–9999）",
+      "category": "numeric-patterns",
+      "version": "1.0.0",
+      "description": "按固定宽度生成的全部四位十进制字符串，每行一个，用于验证数字模式测试流程。它是合成数据，不是泄露密码或真实设备配置。",
+      "file": "word-resources/numeric-patterns/numeric-0000-9999-v1.txt",
+      "size": 50000,
+      "format": "txt",
+      "encoding": "utf-8",
+      "source": "DictForge 自行确定性生成：对 0 至 9999 逐一执行四位零填充；未使用任何外部数据。",
+      "license": "MIT",
+      "updated_at": "2026-12-28",
+      "status": "active",
+      "credential_type": "wifi_password",
+      "data_type": "synthetic"
+    },
+    {
+      "id": "probable-v2-wpa-top62-v2",
+      "resource_key": "probable-v2-wpa-top62",
+      "name": "WPA 长度常见密码 Top 62（Probable-Wordlists v2）",
+      "category": "common-passwords",
+      "version": "2.0.0",
+      "description": "按 Probable-Wordlists v2 流行度排序的前 62 项，长度为 8–40 字符。它是真实常见密码的候选测试列表，不是合成数据，也不代表 Wi-Fi 专属统计。",
+      "file": "word-resources/common-passwords/probable-v2-wpa-top62.txt",
+      "size": 573,
+      "format": "txt",
+      "encoding": "utf-8",
+      "source": "Probable-Wordlists v2（作者 berzerk0）的 Real-Passwords/WPA-Length top62；经 SecLists 提交 9d4bac77227046b9dfb13f9caa4e5f0f96377e09 的 Passwords/WiFi-WPA/probable-v2-wpa-top62.txt 原样镜像。上游声明 CC BY-SA 4.0，署名与溯源见 THIRD_PARTY_NOTICES.md。",
+      "license": "CC-BY-SA-4.0",
+      "updated_at": "2026-12-28",
+      "status": "active",
+      "credential_type": "wifi_password",
+      "data_type": "actual"
+    }
+  ]
+}

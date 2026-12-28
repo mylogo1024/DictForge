@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "category": "wpa-config",
+  "title": "WPA/WPA2/WPA3 配置测试样本",
+  "description": "用于验证 WPA、WPA2、WPA3 配置解析和检查逻辑的脱敏配置或合成样本。资源必须说明适用的安全模式，不能包含真实密钥。",
+  "credential_scope": [
+    "wifi_password",
+    "not_applicable"
+  ],
+  "accepted_data_types": [
+    "configuration",
+    "synthetic"
+  ],
+  "resource_ids": [],
+  "references": []
+}

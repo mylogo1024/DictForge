@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "category": "common-passwords",
+  "title": "通用密码风险数据",
+  "description": "面向通用口令弱点的风险特征、规则、有明确授权的数据集和经审阅的统计资料；资源条目必须注明它实际适用于通用口令、Wi-Fi 口令还是路由器管理口令。",
+  "credential_scope": [
+    "generic_password",
+    "wifi_password",
+    "router_admin_password"
+  ],
+  "accepted_data_types": [
+    "actual",
+    "statistical",
+    "synthetic"
+  ],
+  "resource_ids": [
+    "probable-v2-wpa-top62-v2"
+  ],
+  "references": [
+    {
+      "title": "Probable-Wordlists v2",
+      "url": "https://github.com/berzerk0/Probable-Wordlists",
+      "review_status": "license_verified",
+      "note": "作者 berzerk0 在 README 与 License.txt 中声明 CC BY-SA 4.0。当前仅以原样文件方式收录 WPA-Length Top 62；上游将列表描述为真实密码聚合，本次未据此推断任何 Wi-Fi 专属比例。"
+    },
+    {
+      "title": "SecLists",
+      "url": "https://github.com/danielmiessler/SecLists",
+      "review_status": "license_verified",
+      "note": "仅镜像 Passwords/WiFi-WPA/probable-v2-wpa-top62.txt 一个文件，固定到提交 9d4bac77227046b9dfb13f9caa4e5f0f96377e09。该文件采用上游 Probable-Wordlists 的 CC BY-SA 4.0，而非仅凭 SecLists 根 LICENSE 的 MIT 声明。其余文件未导入。"
+    }
+  ]
+}

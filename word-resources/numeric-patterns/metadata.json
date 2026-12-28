@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "category": "numeric-patterns",
+  "title": "数字模式合成测试数据",
+  "description": "由算法生成、可重复构建的数字模式样本，用于验证长度、字符集和格式规则。不得把合成样本描述为真实用户口令或泄露统计。",
+  "credential_scope": [
+    "wifi_password",
+    "router_admin_password",
+    "generic_password"
+  ],
+  "accepted_data_types": [
+    "synthetic"
+  ],
+  "resource_ids": [
+    "numeric-0000-9999-v1"
+  ],
+  "references": []
+}

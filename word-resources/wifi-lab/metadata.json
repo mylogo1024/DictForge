@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "category": "wifi-lab",
+  "title": "自有实验室 Wi-Fi 测试数据",
+  "description": "仅用于自有无线网络和明确授权实验室的 Wi-Fi 口令测试。优先收录自建合成数据；实际测试数据必须能够证明授权和来源。",
+  "credential_scope": [
+    "wifi_password"
+  ],
+  "accepted_data_types": [
+    "synthetic",
+    "actual"
+  ],
+  "resource_ids": [],
+  "references": []
+}
